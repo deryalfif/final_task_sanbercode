@@ -126,11 +126,16 @@ pytest -q
 
 ## 7. Deployment FastAPI Cloud
 
-1. Push repository ke GitHub publik dan pastikan `.env` tidak ikut ter-commit.
-2. Masuk ke FastAPI Cloud, buat project dari repository, dan pilih `app/main.py` sebagai entrypoint bila tidak terdeteksi otomatis.
-3. Tambahkan `OPENAI_API_KEY` sebagai **secret environment variable** dan opsional `OPENAI_MODEL=gpt-4.1-mini`.
-4. Deploy, lalu verifikasi `https://<app>.fastapicloud.dev/health` dan `/docs`.
-5. Jangan menaruh credential di source, README, build log, atau konfigurasi publik.
+Deployment produksi tersedia pada:
+
+- **Repository publik:** [github.com/deryalfif/final_task_sanbercode](https://github.com/deryalfif/final_task_sanbercode)
+- **Base URL API:** [nusantaracare-rag-api-ef7c31f9.fastapicloud.dev](https://nusantaracare-rag-api-ef7c31f9.fastapicloud.dev)
+- **Dokumentasi interaktif:** [/docs](https://nusantaracare-rag-api-ef7c31f9.fastapicloud.dev/docs)
+- **Health check:** [/health](https://nusantaracare-rag-api-ef7c31f9.fastapicloud.dev/health)
+
+Aplikasi dideploy dari root repository dengan FastAPI Cloud CLI. `OPENAI_API_KEY` disimpan sebagai **secret environment variable** dan `OPENAI_MODEL=gpt-4o-mini` sebagai konfigurasi runtime; keduanya tidak disimpan di Git. Deployment telah diverifikasi melalui health check, dokumentasi OpenAPI, jawaban grounded, penolakan out-of-scope, dan pemblokiran prompt injection.
+
+Untuk deployment ulang setelah perubahan, jalankan `fastapi deploy` dari root repository. Jangan menaruh credential di source, README, build log, atau konfigurasi publik.
 
 ## 8. Keterbatasan
 
